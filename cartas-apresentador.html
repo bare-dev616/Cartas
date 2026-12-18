@@ -156,7 +156,7 @@ h1,h2,h3{margin:.3em 0}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 /* ===== Núcleo compartilhado: cartas, regras, sons, rede, criptografia ===== */
-const VERSAO = '3.2';
+const VERSAO = '3.3';
 const IS_NODE = typeof window === 'undefined';
 
 /* ---------- utilidades ---------- */
@@ -359,12 +359,13 @@ const Cripto = {
 
 /* ---------- rede: MQTT público (internet) ou canal local (testes no mesmo navegador) ---------- */
 const BROKERS = {
+  barezone: 'wss://barezone.tech/mqtt',
   emqx: 'wss://broker.emqx.io:8084/mqtt',
   hive: 'wss://broker.hivemq.com:8884/mqtt',
 };
 class Rede {
   constructor(sala, opts = {}) {
-    this.base = 'cartasbr/v1/' + sala + '/'; this.local = !!opts.local; this.broker = BROKERS[opts.broker] || BROKERS.emqx;
+    this.base = 'cartasbr/v1/' + sala + '/'; this.local = !!opts.local; this.broker = BROKERS[opts.broker] || BROKERS.barezone;
     this.handlers = []; this.subs = new Set(); this.onStatus = () => { }; this.ok = false;
   }
   on(fn) { this.handlers.push(fn); }
@@ -1645,18 +1646,19 @@ function salvarH() { try { localStorage.setItem(KEY, JSON.stringify(H)); } catch
 function linkJogador() {
   const u = new URL(location.href);
   u.pathname = u.pathname.replace(/[^/]*$/, 'cartas-index.html');
-  u.search = '?sala=' + H.sala + (H.broker !== 'emqx' ? '&b=' + H.broker : '') + (LOCAL ? '&local=1' : '');
+  u.search = '?sala=' + H.sala + (H.broker !== 'barezone' ? '&b=' + H.broker : '') + (LOCAL ? '&local=1' : '');
   u.hash = 'k=' + H.chave; return u.toString();
 }
 
 /* ---------- início ---------- */
 function telaInicio() {
   let salvo = null; try { salvo = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+  if (salvo && (!salvo.broker || salvo.broker === 'emqx')) { salvo.broker = 'barezone'; } // salas antigas passam para o servidor próprio
   app().innerHTML = `<div class="wrap"><div class="top"><div class="tt">🃏 Cartas — Apresentador</div><small>v${VERSAO}</small></div>
   ${salvo ? `<div class="card"><h3>Sala em andamento</h3><p><b>${U.esc(salvo.nome)}</b> · código <b>${salvo.sala}</b></p><button class="btn" id="cont">Continuar esta sala</button></div>` : ''}
   <div class="card"><h3>Criar nova sala</h3>
    <label class="campo">Nome da sala<input id="nm" placeholder="Ex.: Carteado da Família" maxlength="30"></label>
-   <label class="campo">Servidor de conexão<select id="br"><option value="emqx">Servidor 1 (EMQX)</option><option value="hive">Servidor 2 (HiveMQ)</option></select></label>
+   <label class="campo">Servidor de conexão<select id="br"><option value="barezone">Servidor próprio (barezone.tech)</option><option value="emqx">Reserva 1 (EMQX público)</option><option value="hive">Reserva 2 (HiveMQ público)</option></select></label>
    <button class="btn" id="nova">Criar sala</button>
    ${salvo ? '<p class="muted">Criar uma sala nova encerra a sala atual (ranking e fichas começam do zero).</p>' : ''}
   </div></div>`;

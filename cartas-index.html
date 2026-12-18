@@ -156,7 +156,7 @@ h1,h2,h3{margin:.3em 0}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 /* ===== Núcleo compartilhado: cartas, regras, sons, rede, criptografia ===== */
-const VERSAO = '3.2';
+const VERSAO = '3.3';
 const IS_NODE = typeof window === 'undefined';
 
 /* ---------- utilidades ---------- */
@@ -359,12 +359,13 @@ const Cripto = {
 
 /* ---------- rede: MQTT público (internet) ou canal local (testes no mesmo navegador) ---------- */
 const BROKERS = {
+  barezone: 'wss://barezone.tech/mqtt',
   emqx: 'wss://broker.emqx.io:8084/mqtt',
   hive: 'wss://broker.hivemq.com:8884/mqtt',
 };
 class Rede {
   constructor(sala, opts = {}) {
-    this.base = 'cartasbr/v1/' + sala + '/'; this.local = !!opts.local; this.broker = BROKERS[opts.broker] || BROKERS.emqx;
+    this.base = 'cartasbr/v1/' + sala + '/'; this.local = !!opts.local; this.broker = BROKERS[opts.broker] || BROKERS.barezone;
     this.handlers = []; this.subs = new Set(); this.onStatus = () => { }; this.ok = false;
   }
   on(fn) { this.handlers.push(fn); }
@@ -1633,7 +1634,7 @@ const QS = new URLSearchParams(location.search);
 const HS = new URLSearchParams(location.hash.slice(1));
 const LOCAL = QS.get('local') === '1';
 const SALA = (QS.get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const BROKER = QS.get('b') || 'emqx';
+const BROKER = QS.get('b') || 'barezone';
 const STORE = LOCAL ? sessionStorage : localStorage;
 const IDKEY = 'cartas_jog_' + SALA;
 const $ = s => document.querySelector(s);
