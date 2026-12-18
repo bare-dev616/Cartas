@@ -46,17 +46,39 @@ h1,h2,h3{margin:.3em 0}
 .ocup{display:flex;gap:3px}.ocup i{width:14px;height:14px;border-radius:4px;background:rgba(255,255,255,.2)}.ocup i.x{background:#ffd23f}
 
 /* cartas */
-.carta{width:46px;height:66px;border-radius:7px;background:#fff;color:#111;position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.35);user-select:none;flex:0 0 auto;transition:transform .12s;cursor:pointer;border:1px solid #ccc}
-.carta b{font-size:18px;line-height:1}.carta i{font-style:normal;font-size:20px;line-height:1.05}
-.carta.vm{color:#d01c24}.carta.pt{color:#151515}
-.carta.mini{width:30px;height:43px;border-radius:5px}.carta.mini b{font-size:12px}.carta.mini i{font-size:13px}
-.carta.sel{transform:translateY(-10px);outline:3px solid #ffd23f;box-shadow:0 6px 12px rgba(0,0,0,.5)}
-.carta.cur{background:#fff6d6}
+.carta{width:46px;height:66px;border-radius:7px;background:linear-gradient(160deg,#fff 0%,#f4f1e8 100%);color:#111;position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.4);user-select:none;-webkit-user-select:none;flex:0 0 auto;transition:transform .14s,box-shadow .14s;cursor:pointer;border:1px solid #cfc9bb;overflow:hidden}
+.carta.vm{color:#cf1d2a}.carta.pt{color:#161616}
+.carta .ci{position:absolute;top:3px;left:4px;display:flex;flex-direction:column;align-items:center;line-height:.92}
+.carta .ci b{font-size:14px;font-weight:900;font-family:Georgia,'Times New Roman',serif}.carta .ci i{font-size:11px;font-style:normal}
+.carta .ci.cb{top:auto;left:auto;bottom:3px;right:4px;transform:rotate(180deg)}
+.carta .cc{font-size:24px;line-height:1}
+.carta .cc.as{font-size:30px}
+.carta .cc.fg{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center;line-height:.9;padding:3px 5px;border:1.5px solid currentColor;border-radius:5px;background:rgba(255,215,90,.18)}
+.carta .cc.fg small{font-size:12px}
+.carta.mini{width:30px;height:43px;border-radius:5px}
+.carta.mini .ci.cb,.carta.mini .cc{display:none}
+.carta.mini .ci{position:static}.carta.mini .ci b{font-size:13px}.carta.mini .ci i{font-size:12px}
+.carta.sel{transform:translateY(-10px);outline:3px solid #ffd23f;box-shadow:0 8px 14px rgba(0,0,0,.5)}
+.carta.cur{background:linear-gradient(160deg,#fff9e0,#ffeeb0)}
 .carta s{position:absolute;top:1px;right:3px;font-size:9px;color:#c99700;text-decoration:none}
-.carta.verso{background:repeating-linear-gradient(45deg,#b3122a 0 6px,#8f0d21 6px 12px);border:3px solid #fff}
+.carta.verso{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.22) 0 16%,transparent 17%),repeating-linear-gradient(45deg,#a5172f 0 5px,#7c0f22 5px 10px);border:3px solid #fff}
+.carta.verso.vuno{background:radial-gradient(circle at 50% 50%,#1b1b1b 0 20%,transparent 21%),conic-gradient(#e53935 0 25%,#f6c90e 0 50%,#2e9e4f 0 75%,#1e74d6 0);border:3px solid #fff}
 .carta.vazio{background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.3);box-shadow:none}
 .carta.nova{animation:nova .5s}
 @keyframes nova{from{transform:translateY(-40px) scale(1.2);opacity:.2}}
+.carta.recente{box-shadow:0 0 0 2px #4cff8a,0 3px 8px rgba(0,0,0,.4)}
+/* cartas do Uno */
+.carta.uno{border:3px solid #fff;color:#fff;--uc:#e53935;background:var(--uc)}
+.carta.uR{--uc:#e53935}.carta.uG{--uc:#2e9e4f}.carta.uB{--uc:#1e74d6}.carta.uY{--uc:#f2b705}.carta.uK{--uc:#1b1b1b}
+.carta.uno .uo{width:62%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(0,0,0,.12)}
+.carta.uno .uo b{font-size:19px;font-weight:900;color:var(--uc);line-height:1}
+.carta.uK .uo{background:conic-gradient(#e53935 0 25%,#f2b705 0 50%,#2e9e4f 0 75%,#1e74d6 0)}
+.carta.uK .uo b{color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
+.carta.uno .uc{position:absolute;top:2px;left:4px;font-size:11px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.carta.uno .uc.cb{top:auto;left:auto;bottom:2px;right:4px;transform:rotate(180deg)}
+.carta.uno.mini .uc{display:none}.carta.uno.mini .uo b{font-size:12px}
+.carta.apagada{filter:brightness(.5) saturate(.5)}
+.carta.jogavel{box-shadow:0 0 0 2px #ffd23f,0 0 12px #ffd23f;transform:translateY(-8px)}
 
 /* mesa de jogo */
 .jogadores{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
@@ -153,10 +175,125 @@ h1,h2,h3{margin:.3em 0}
 .pkacoes input{width:110px;padding:9px;border-radius:9px;border:0;font-weight:700}
 .mao.poker .soltas .carta{width:62px;height:88px}.mao.poker .soltas .carta b{font-size:24px}.mao.poker .soltas .carta i{font-size:28px}
 .tag.poker{background:#e5484d}
+
+/* ===== mesa redonda ===== */
+body.nojogo{background:radial-gradient(ellipse at 50% 15%,#2d323d 0%,#181c24 55%,#0d1015 100%) fixed}
+.wrap.jogo{padding-bottom:110px}
+.mesainfo{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;margin:0 4px 0}
+.tag.uno{background:#ff7a1a}
+.mesaWrap{padding:48px 34px 22px;position:relative}
+.feltro{position:relative;height:clamp(250px,39vh,420px);border-radius:50%/44%;
+ background:radial-gradient(ellipse at 50% 40%,#25a86a 0%,#177d4c 45%,#0e5a37 80%,#0a462b 100%);
+ border:11px solid #5b3418;box-shadow:0 0 0 2px #c99a5b,0 0 0 6px #2e180a,inset 0 0 55px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.65)}
+.feltro::before{content:'';position:absolute;inset:16px;border:2px solid rgba(255,255,255,.07);border-radius:50%/44%;pointer-events:none}
+.feltro.poker{background:radial-gradient(ellipse at 50% 40%,#1f8f5c 0%,#126640 50%,#0a3f27 100%)}
+.feltro.uno{background:radial-gradient(ellipse at 50% 40%,#2f5fb3 0%,#1f4185 50%,#142a58 100%)}
+.feltro.canastra{background:radial-gradient(ellipse at 50% 40%,#6b3fa5 0%,#4c2b7b 50%,#311b52 100%)}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:74px;z-index:3;text-align:center}
+.seat .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;border:3px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(0,0,0,.55);position:relative;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.seat .av .dot{position:absolute;bottom:-1px;right:-1px;width:12px;height:12px;border:2px solid #fff}
+.seat .av .cr{position:absolute;top:-15px;font-size:16px;filter:drop-shadow(0 0 4px #ffd700)}
+.seat .av .dealer{position:absolute;top:-6px;right:-10px;width:18px;height:18px;line-height:18px;font-size:11px}
+.seat .sn{font-size:11.5px;font-weight:800;background:rgba(0,0,0,.6);padding:1px 7px;border-radius:10px;margin-top:-5px;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:2}
+.seat .si{font-size:10.5px;background:rgba(0,0,0,.4);border-radius:8px;padding:0 5px;margin-top:2px;white-space:nowrap}
+.seat .si .ganho{color:#4cff8a}
+.seat.davez .av{border-color:#ffd23f;animation:vezav 1.1s infinite}
+@keyframes vezav{0%,100%{box-shadow:0 0 0 3px rgba(255,210,63,.35),0 0 12px #ffd23f}50%{box-shadow:0 0 0 7px rgba(255,210,63,.15),0 0 26px #ffd23f}}
+.seat.davez .sn{background:#ffd23f;color:#2b2100}
+.seat.des{opacity:.45}
+.seat.venc .av{border-color:#ffd23f;box-shadow:0 0 24px #ffd23f}
+.seat.meu .av{width:40px;height:40px;font-size:14px}
+.costas{position:absolute;bottom:58%;left:50%;transform:translateX(-50%);display:flex;justify-content:center;z-index:-1;padding-left:12px}
+.costas i{width:20px;height:29px;border-radius:3px;margin-left:-12px;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5);transform:rotate(calc(var(--k) * 10deg));transform-origin:50% 120%;
+ background:repeating-linear-gradient(45deg,#a5172f 0 3px,#7c0f22 3px 6px)}
+.feltro.uno .costas i{background:conic-gradient(#e53935 0 25%,#f2b705 0 50%,#2e9e4f 0 75%,#1e74d6 0)}
+.costas b{position:absolute;right:-14px;top:-6px;background:#e5484d;color:#fff;border-radius:10px;font-size:11px;padding:0 5px;border:1.5px solid #fff}
+.costas.pk{gap:0}.costas.pk .carta.mini{margin-left:-6px}
+.seat .aposta{font-size:11px;font-weight:800;background:#ffd23f;color:#2b2100;border-radius:10px;padding:0 6px;margin-top:3px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.unotag{position:absolute;bottom:-6px;left:-16px;background:#ffd23f;color:#111;font-size:10px;border-radius:8px;padding:0 4px;font-weight:900;animation:pulsa3 .9s infinite}
+.unotag.alerta{background:#e5484d;color:#fff;left:-6px}
+.cmesa{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2}
+.pilhas{display:flex;gap:14px;align-items:center}
+.pilha{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.pilha>span{background:rgba(0,0,0,.4);padding:0 7px;border-radius:8px}
+.cmesa .carta{width:52px;height:75px}
+.cmesa .carta .cc{font-size:28px}
+.pmonte{position:relative;width:56px;height:79px}
+.pmonte .carta{position:absolute;left:0;top:0}.pmonte .carta:nth-child(2){left:2px;top:-2px}.pmonte .carta:nth-child(3){left:4px;top:-4px}
+.pilha.clicavel .carta{box-shadow:0 0 0 3px #ffd23f,0 0 16px #ffd23f}
+.pilha.janela>.carta,#plixo.alvo .carta{box-shadow:0 0 0 3px #4cff8a,0 0 20px #4cff8a}
+.lixofan{display:flex}.lixofan .carta{margin-left:-30px}.lixofan .carta:first-child{margin-left:0}
+.cmesa .lixofan .carta{width:44px;height:63px}
+.pmortos{display:flex;gap:2px}.pmortos .carta.mini{width:24px;height:34px}
+.unopilha{position:relative;width:64px;height:84px}
+.unopilha .carta{position:absolute;left:4px;top:3px;transform:rotate(var(--r))}
+.corind{width:32px;height:32px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.zR{background:#e53935}.zG{background:#2e9e4f}.zB{background:#1e74d6}.zY{background:#f2b705}
+.corz{padding:0 5px;border-radius:5px;color:#fff}
+.corind .dir{font-size:19px;font-weight:900;color:#fff;display:inline-block;animation:gira 3s linear infinite}
+.corind .dir.inv{animation-direction:reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.logo{text-align:center;font-size:30px;opacity:.45;line-height:1.1}.logo b{font-size:15px}
+.aguarde{background:rgba(0,0,0,.4);padding:6px 12px;border-radius:12px;font-size:13px;text-align:center;max-width:180px}
+.btn.grande{font-size:17px;padding:12px 20px;border-radius:14px}
+.ultimamsg{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:68%;text-align:center;font-size:11.5px;background:rgba(0,0,0,.38);border-radius:10px;padding:2px 8px;z-index:1;pointer-events:none}
+.ultimamsg:empty{display:none}
+.cmesa .board{display:flex;gap:3px}.cmesa .board .carta{width:40px;height:58px}.cmesa .board .carta .cc{font-size:20px}
+.potebox{font-size:13px;background:rgba(0,0,0,.4);padding:3px 12px;border-radius:20px;font-weight:700}
+/* mão em leque */
+.mao{background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.42));border-radius:18px;padding:10px 6px 10px;margin-top:6px}
+.maotopo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.leque{display:flex;justify-content:center;align-items:flex-end;padding:18px 0 2px;min-height:106px;--ov:0px;width:100%}
+.leque.duas{flex-wrap:wrap;row-gap:12px}
+.lq-cl{display:flex;align-items:flex-end;position:relative;padding:4px 2px 8px;border-radius:10px;border:0;min-width:20px}
+.lq-cl+.lq-cl{margin-left:12px}
+.lq-cl.grupo{background:rgba(255,255,255,.07);border:0}
+.lq-cl.grupo::after{content:'';position:absolute;left:6px;right:6px;bottom:1px;height:4px;border-radius:3px;background:#e5484d}
+.lq-cl.grupo.ok::after{background:#4cff8a;box-shadow:0 0 6px #4cff8a}
+.lq-cl .carta+.carta{margin-left:calc(var(--ov) * -1)}
+.leque.duas .lq-cl.livres{flex-wrap:wrap;row-gap:12px;justify-content:center}
+.leque .carta{width:58px;height:84px;touch-action:none}
+.leque .carta .ci b{font-size:16px}.leque .carta .ci i{font-size:13px}.leque .carta .cc{font-size:28px}.leque .carta .cc.as{font-size:36px}.leque .carta .cc.fg{font-size:24px}
+.leque .carta.uno .uo b{font-size:22px}
+.leque .carta.sel{transform:translateY(-18px)}
+.leque .carta.arrastando{transition:none;z-index:60;box-shadow:0 14px 26px rgba(0,0,0,.65);pointer-events:none;outline:2px solid #ffd23f}
+.leque.dando .carta{animation:aparece .35s both;animation-delay:calc(var(--n) * 110ms + 800ms)}
+@keyframes aparece{from{transform:translateY(-90px) rotate(-12deg) scale(.6);opacity:0}}
+.leque.pk .carta{width:74px;height:106px}.leque.pk .carta .cc{font-size:38px}.leque.pk .carta .ci b{font-size:20px}
+.lq-cl .gx{position:absolute;top:-12px;right:-8px;background:#222;color:#fff;border-radius:50%;width:22px;height:22px;font-size:12px;border:0;cursor:pointer;z-index:5}
+.lq-cl .gb{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:11px;padding:2px 8px;white-space:nowrap;z-index:5}
+.dica{text-align:center;margin:8px 0 0}
+.voo{position:fixed;z-index:200;pointer-events:none;left:0;top:0}
+.voo .carta{width:56px;height:80px}
+.janelabox{text-align:center;margin:8px 0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.baterlixo{font-size:17px;padding:10px 18px;display:inline-flex;align-items:center;gap:8px;animation:pulsa3 .8s infinite;border-radius:16px}
+.baterlixo .carta{vertical-align:middle;cursor:inherit}
+.btn.brilha{animation:pulsa3 1s infinite}
+@keyframes pulsa3{50%{box-shadow:0 0 0 6px rgba(255,255,255,.18),0 0 18px rgba(76,255,138,.8)}}
+.unobar{margin-top:8px}
+.unobtn{background:#e5484d;color:#fff;font-weight:900;font-size:18px;padding:10px 24px;border-radius:30px;animation:pulsa3 .9s infinite}
+.corpick{max-width:360px;text-align:center}
+.corpick .cores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cbtn{height:72px;border-radius:14px;border:3px solid #fff;color:#fff;font-weight:900;font-size:16px;text-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer}
+@media (max-width:380px){.mesaWrap{padding:50px 30px 36px}.seat{width:66px}.seat .av{width:40px;height:40px;font-size:14px}.leque .carta{width:52px;height:76px}}
+
+.jtopo{display:flex;align-items:center;gap:8px;padding:6px 8px;background:rgba(0,0,0,.35);border-radius:14px;margin-bottom:2px}
+.jtopo .jt{flex:1;min-width:0;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jtopo .jt small{opacity:.75;font-size:11.5px}
+.chatmini{position:relative;font-size:16px;padding:5px 9px}
+.chatmini .badge{top:-6px;right:-6px}
+.wrap.jogo .vezbar{margin:4px 0 2px;padding:6px}
+.wrap.jogo .mao{margin-top:4px;padding-top:6px}
+
+.feltro.poker .cmesa{top:56%}
+.cmesa .board .carta{width:34px;height:49px}.cmesa .board .carta .ci b{font-size:11px}.cmesa .board .carta .ci i{font-size:9px}.cmesa .board .carta .cc{font-size:16px}.cmesa .board .carta .ci.cb{display:none}
+.feltro.poker .ultimamsg{bottom:9%}
+
+body{overflow-x:hidden}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 /* ===== Núcleo compartilhado: cartas, regras, sons, rede, criptografia ===== */
-const VERSAO = '3.3';
+const VERSAO = '4.0';
 const IS_NODE = typeof window === 'undefined';
 
 /* ---------- utilidades ---------- */
@@ -249,6 +386,19 @@ const R = {
     return r.g.map(m => R.pifeGrupo(cv.toIds(m)).ids);
   },
 
+  // PIFE: procura uma batida com estas cartas (todas em jogos, ou todas menos 1 que vai para o lixo)
+  pifeBatida(mao, proibida) {
+    if (!mao || mao.length < 3 || mao.length > 12) return null;
+    const cv = R.cobertura(mao); const full = (1 << mao.length) - 1;
+    const arr = (mk) => cv.f(mk).g.map(m => R.pifeGrupo(cv.toIds(m)).ids);
+    if (cv.f(full).n === mao.length) return { grupos: arr(full), descarte: null };
+    for (let i = 0; i < mao.length; i++) {
+      if (mao[i] === proibida) continue; const mk = full ^ (1 << i);
+      if (cv.f(mk).n === mao.length - 1) return { grupos: arr(mk), descarte: mao[i] };
+    }
+    return null;
+  },
+
   // CANASTRA: sequência do mesmo naipe, 3+ cartas, no máximo 1 curinga (o 2). O 2 do próprio naipe no lugar certo é natural.
   canSeq(ids) {
     if (!ids || ids.length < 3) return null;
@@ -296,35 +446,50 @@ const R = {
 
 /* ---------- sons (gerados, sem arquivos) ---------- */
 const Snd = {
-  ctx: null, on: true,
-  init() { if (IS_NODE || this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } },
+  ctx: null, on: true, mestre: null,
+  init() { if (IS_NODE || this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.mestre = this.ctx.createGain(); this.mestre.gain.value = .9; this.mestre.connect(this.ctx.destination); } catch (e) { } },
   unlock() { this.init(); if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
-  tom(f, t0, dur, tipo = 'sine', vol = .18) {
-    const c = this.ctx; const o = c.createOscillator(), g = c.createGain();
-    o.type = tipo; o.frequency.setValueAtTime(f, c.currentTime + t0);
-    g.gain.setValueAtTime(0, c.currentTime + t0); g.gain.linearRampToValueAtTime(vol, c.currentTime + t0 + .01);
-    g.gain.exponentialRampToValueAtTime(.001, c.currentTime + t0 + dur);
-    o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05);
+  tom(f, t0, dur, tipo = 'sine', vol = .18, f2) {
+    const c = this.ctx; const o = c.createOscillator(), g = c.createGain(); const t = c.currentTime + t0;
+    o.type = tipo; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(this.mestre); o.start(t); o.stop(t + dur + .05);
   },
-  ruido(t0, dur, vol = .25, freq = 2500) {
-    const c = this.ctx; const n = Math.floor(c.sampleRate * dur); const b = c.createBuffer(1, n, c.sampleRate); const d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-    const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8;
-    const g = c.createGain(); g.gain.value = vol; s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime + t0);
+  // ruído filtrado: o "corpo" dos sons de carta (papel batendo, deslizando)
+  ruido(t0, dur, vol = .25, freq = 2500, tipo = 'bandpass', q = .8, f2) {
+    const c = this.ctx; const n = Math.max(1, Math.floor(c.sampleRate * dur)); const b = c.createBuffer(1, n, c.sampleRate); const d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1);
+    const t = c.currentTime + t0;
+    const s = c.createBufferSource(); s.buffer = b; const fl = c.createBiquadFilter(); fl.type = tipo; fl.frequency.setValueAtTime(freq, t); fl.Q.value = q;
+    if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    const g = c.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.006, dur / 4)); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(this.mestre); s.start(t); s.stop(t + dur + .02);
   },
+  estalo(t0, vol = .4) { this.ruido(t0, .035, vol, 3800, 'highpass', .7); this.ruido(t0, .05, vol * .6, 900, 'bandpass', 1.2); }, // carta batendo na mesa
+  ficha(t0, vol = .12) { const f = 2600 + Math.random() * 900; this.tom(f, t0, .09, 'sine', vol); this.tom(f * 1.52, t0, .07, 'sine', vol * .6); this.ruido(t0, .02, vol, 6000, 'highpass'); },
   play(t) {
     if (!this.on) return; this.init(); const c = this.ctx; if (!c) return;
     try {
-      if (t === 'compra') { this.ruido(0, .16, .35, 3200); this.ruido(.05, .12, .2, 1800); }
-      else if (t === 'descarte') { this.ruido(0, .07, .45, 1200); this.tom(180, 0, .08, 'triangle', .12); }
-      else if (t === 'embaralhar') { for (let i = 0; i < 9; i++) this.ruido(i * .07, .09, .25, 2000 + Math.random() * 2000); }
-      else if (t === 'baixar') { this.ruido(0, .08, .35, 1500); this.ruido(.09, .08, .35, 1500); this.tom(520, .02, .12, 'sine', .08); }
-      else if (t === 'vez') { this.tom(660, 0, .15); this.tom(880, .12, .2); }
-      else if (t === 'vitoria') { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tom(f, i * .13, .3, 'triangle', .2)); for (let i = 0; i < 6; i++) this.ruido(.9 + i * .18, .25, .25, 900 + Math.random() * 1500); }
-      else if (t === 'derrota') { this.tom(392, 0, .25, 'triangle'); this.tom(330, .22, .25, 'triangle'); this.tom(262, .44, .45, 'triangle'); }
-      else if (t === 'chat') { this.tom(1200, 0, .07, 'sine', .1); this.tom(1500, .06, .08, 'sine', .08); }
-      else if (t === 'erro') { this.tom(140, 0, .25, 'sawtooth', .08); }
-      else if (t === 'entrou') { this.tom(500, 0, .1); this.tom(750, .08, .12); }
+      switch (t) {
+        case 'dar': this.ruido(0, .07, .22, 5200, 'bandpass', 1.4, 2600); this.estalo(.06, .18); break; // carta voando + pousando
+        case 'compra': this.ruido(0, .16, .22, 1800, 'bandpass', 1.1, 4200); this.ruido(.12, .05, .14, 3000, 'highpass'); break; // puxando do monte
+        case 'descarte': this.ruido(0, .05, .18, 4000, 'bandpass', 1.2); this.estalo(.04, .5); this.tom(120, .04, .09, 'sine', .14, 70); break; // carta batida no lixo
+        case 'embaralhar': for (let i = 0; i < 26; i++) this.estalo(i * .028 + Math.random() * .01, .09 + Math.random() * .08); this.ruido(.78, .35, .22, 1500, 'bandpass', .6, 600); for (let i = 0; i < 14; i++) this.estalo(1.15 + i * .022, .08); break;
+        case 'baixar': this.estalo(0, .45); this.estalo(.11, .4); this.estalo(.2, .35); break;
+        case 'fichas': for (let i = 0; i < 5; i++) this.ficha(i * .05 + Math.random() * .02); break;
+        case 'correu': this.ruido(0, .25, .18, 900, 'bandpass', .7, 300); break;
+        case 'passou': this.tom(320, 0, .06, 'sine', .14); this.tom(320, .09, .06, 'sine', .14); break; // duas batidinhas na mesa
+        case 'vez': this.tom(784, 0, .16, 'sine', .16); this.tom(1175, .11, .26, 'sine', .14); break;
+        case 'alerta': this.tom(880, 0, .1, 'square', .08); this.tom(1320, .1, .1, 'square', .08); this.tom(1760, .2, .18, 'square', .08); break;
+        case 'uno': this.tom(523, 0, .12, 'sawtooth', .1, 784); this.tom(784, .12, .22, 'sawtooth', .1, 1046); break;
+        case 'denuncia': this.tom(220, 0, .18, 'square', .12); this.tom(180, .18, .3, 'square', .12); break;
+        case 'vitoria': [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.tom(f, i * .13, .3, 'triangle', .2)); for (let i = 0; i < 14; i++) this.ficha(.9 + i * .06, .1); break;
+        case 'derrota': this.tom(392, 0, .25, 'triangle'); this.tom(330, .22, .25, 'triangle'); this.tom(262, .44, .45, 'triangle'); break;
+        case 'chat': this.tom(1200, 0, .07, 'sine', .1); this.tom(1500, .06, .08, 'sine', .08); break;
+        case 'erro': this.tom(140, 0, .25, 'sawtooth', .08); break;
+        case 'entrou': this.tom(500, 0, .1); this.tom(750, .08, .12); break;
+        case 'toque': this.estalo(0, .12); break;
+      }
     } catch (e) { }
   },
 };
@@ -410,13 +575,22 @@ class Rede {
 /* ---------- desenho das cartas ---------- */
 const V = {
   carta(id, o = {}) {
+    if (typeof UNO !== 'undefined' && UNO.eh(id)) return V.uno(id, o);
     const c = C.p(id);
     const cls = ['carta', C.red(c.s) ? 'vm' : 'pt'];
     if (o.sel) cls.push('sel'); if (o.mini) cls.push('mini'); if (o.curinga && c.r === 2) cls.push('cur');
-    if (o.nova) cls.push('nova');
-    return `<div class="${cls.join(' ')}" ${o.attr || ''} data-c="${id}"><b>${C.rot(c.r)}</b><i>${SIMB[c.s]}</i>${o.curinga && c.r === 2 ? '<s>★</s>' : ''}</div>`;
+    if (o.nova) cls.push('nova'); if (c.r >= 11) cls.push('fig'); if (o.cls) cls.push(o.cls);
+    const r = C.rot(c.r), n = SIMB[c.s];
+    const meio = c.r >= 11 ? `<span class="cc fg">${r}<small>${n}</small></span>` : c.r === 1 ? `<span class="cc as">${n}</span>` : `<span class="cc">${n}</span>`;
+    return `<div class="${cls.join(' ')}" ${o.attr || ''} data-c="${id}"><span class="ci"><b>${r}</b><i>${n}</i></span>${meio}<span class="ci cb"><b>${r}</b><i>${n}</i></span>${o.curinga && c.r === 2 ? '<s>★</s>' : ''}</div>`;
   },
-  verso(o = {}) { return `<div class="carta verso ${o.mini ? 'mini' : ''}" ${o.attr || ''}></div>`; },
+  uno(id, o = {}) {
+    const c = UNO.p(id); const cls = ['carta', 'uno', 'u' + c.cor];
+    if (o.sel) cls.push('sel'); if (o.mini) cls.push('mini'); if (o.nova) cls.push('nova'); if (o.cls) cls.push(o.cls);
+    const r = UNO.rot(c.v);
+    return `<div class="${cls.join(' ')}" ${o.attr || ''} data-c="${id}" title="${U.esc(UNO.nome(id))}"><span class="uc">${r}</span><span class="uo"><b>${r}</b></span><span class="uc cb">${r}</span></div>`;
+  },
+  verso(o = {}) { return `<div class="carta verso ${o.mini ? 'mini' : ''} ${o.uno ? 'vuno' : ''}" ${o.attr || ''}></div>`; },
   coroa: '👑',
   confete(txt, sub) {
     const ov = document.createElement('div'); ov.className = 'vitoria';
@@ -446,6 +620,7 @@ const JOGOS = {
   pife: { nome: 'Pife', min: 2, max: 6, cartas: 9 },
   canastra: { nome: 'Canastra', min: 2, max: 4, cartas: 11 },
   poker: { nome: 'Pôquer', min: 2, max: 9, cartas: 2 },
+  uno: { nome: 'Uno', min: 2, max: 8, cartas: 7 },
 };
 const NOMES_BOT = ['Zé', 'Lia', 'Tião', 'Dora', 'Nico', 'Bia', 'Juca', 'Mel'];
 const HOST = 'HOST';
@@ -454,7 +629,7 @@ class Engine {
   constructor(st, hooks = {}) {
     this.st = st || Engine.novo(); this.migrar();
     this.h = Object.assign({ changed() { }, timer: (f, ms) => setTimeout(f, ms), kicked() { }, delay: 900 }, hooks);
-    this.botAgendado = {};
+    this.botAgendado = {}; this.botJanelaAg = {};
   }
   static novo(nome) { return { v: 2, nome: nome || 'Sala de Cartas', players: {}, ban: { pids: [], names: [] }, subs: {}, rank: {}, seq: 1, ev: 1, carteira: {}, banco: { movs: [], emitidas: 0, modo: 'teste' }, hist: [] }; }
   migrar() { const s = this.st; s.carteira = s.carteira || {}; s.banco = s.banco || { movs: [], emitidas: 0, modo: 'teste' }; s.hist = s.hist || []; s.config = s.config || { soApresentador: false }; delete s.config.pix; for (const id in s.subs) if (s.subs[id].aposta == null) s.subs[id].aposta = 0; }
@@ -623,10 +798,11 @@ class Engine {
     sub.rodada++;
     const n = sub.seats.length; const k = (sub.rodada - 1) % n;
     const ordem = [...sub.seats.slice(k), ...sub.seats.slice(0, k)];
+    if (sub.jogo === 'uno') return this.unoIniciar(sub, ordem, aposta);
     const baralho = C.embaralhar(C.baralho(2));
     const J = JOGOS[sub.jogo];
     const maos = {}; for (const p of ordem) maos[p] = baralho.splice(0, J.cartas);
-    const g = { jogo: sub.jogo, id: sub.rodada, fase: 'jogando', ordem, vez: 0, etapa: 'comprar', maos, desistiu: [], vencedor: null, batedor: null, batida: null, revelados: {}, pegouLixo: null, turnos: 0, ultima: '', motivo: '' };
+    const g = { jogo: sub.jogo, id: sub.rodada, fase: 'jogando', ordem, vez: 0, etapa: 'comprar', maos, desistiu: [], vencedor: null, batedor: null, batida: null, revelados: {}, pegouLixo: null, turnos: 0, ultima: '', motivo: '', janela: sub.jogo === 'pife', descPor: null };
     if (sub.jogo === 'canastra') { g.mortos = [baralho.splice(0, 11), baralho.splice(0, 11)]; g.pegouMorto = {}; g.jogos = {}; for (const p of ordem) g.jogos[p] = []; }
     g.lixo = [baralho.pop()]; g.monte = baralho;
     sub.game = g;
@@ -647,15 +823,17 @@ class Engine {
   subDe(pid) { if (this.bot(pid)) return Object.values(this.st.subs).find(s => s.seats.includes(pid) || (s.game && s.game.ordem.includes(pid))); const p = this.P(pid); return p && this.st.subs[p.sub]; }
   proxVez(sub) {
     const g = sub.game; g.turnos++;
-    for (let i = 1; i <= g.ordem.length; i++) { const j = (g.vez + i) % g.ordem.length; if (!g.desistiu.includes(g.ordem[j])) { g.vez = j; break; } }
-    g.etapa = 'comprar'; g.pegouLixo = null;
-    if (g.jogo === 'pife' && g.turnos > 600) this.fim(sub, null, 'empate');
+    const n = g.ordem.length, passo = g.jogo === 'uno' ? g.dir : 1;
+    for (let i = 1; i <= n; i++) { const j = ((g.vez + passo * i) % n + n) % n; if (!g.desistiu.includes(g.ordem[j])) { g.vez = j; break; } }
+    g.etapa = g.jogo === 'uno' ? 'jogar' : 'comprar'; g.pegouLixo = null; g.comprou = null;
+    if ((g.jogo === 'pife' && g.turnos > 600) || (g.jogo === 'uno' && g.turnos > 3000)) this.fim(sub, null, 'empate');
   }
   tira(arr, id) { const i = arr.indexOf(id); if (i < 0) return false; arr.splice(i, 1); return true; }
 
   comprar(pid, fonte, sub) {
     sub = sub || this.subDe(pid); const e = this.checaVez(pid, sub, 'comprar'); if (e) return e;
     const g = sub.game; const mao = g.maos[pid]; const nm = this.nome(sub, pid);
+    g.janela = false;
     if (fonte === 'lixo') {
       if (!g.lixo.length) return 'O lixo está vazio';
       if (g.jogo === 'pife') { const c = g.lixo.pop(); mao.push(c); g.pegouLixo = c; g.ultima = `${nm} pegou ${C.nome(c)} do lixo`; }
@@ -669,7 +847,7 @@ class Engine {
       mao.push(g.monte.pop()); g.pegouLixo = null; g.ultima = `${nm} comprou do monte`;
     }
     g.etapa = 'descartar';
-    this.ev(sub, 'compra', pid); this.mudou(sub.id); return null;
+    this.ev(sub, 'compra', pid, fonte === 'lixo' ? 'lixo' : 'monte'); this.mudou(sub.id); return null;
   }
 
   descartar(pid, carta, sub) {
@@ -683,8 +861,9 @@ class Engine {
       return 'Você não pode descartar sua última carta: para bater precisa ter pego o morto e ter pelo menos 1 canastra (7 cartas).';
     }
     this.tira(mao, carta); g.lixo.push(carta);
+    if (g.jogo === 'pife') { g.janela = true; g.descPor = pid; }
     g.ultima = `${nm} descartou ${C.nome(carta)}`;
-    this.proxVez(sub); this.ev(sub, 'descarte', pid); this.mudou(sub.id); return null;
+    this.proxVez(sub); this.ev(sub, 'descarte', pid, carta); this.mudou(sub.id); return null;
   }
 
   /* ----- PIFE: bater ----- */
@@ -698,12 +877,37 @@ class Engine {
       this.tira(mao, descarte);
     }
     if (!Array.isArray(grupos)) return 'Monte seus jogos';
+    const val = this.validaBatida(mao, grupos); if (typeof val === 'string') return val; const ord = val;
+    if (descarte) g.lixo.push(descarte);
+    g.maos[pid] = mao; g.batida = { pid, grupos: ord, descarte: descarte || null }; g.batedor = pid;
+    this.fim(sub, pid, 'batida'); this.mudou(sub.id); return null;
+  }
+
+  validaBatida(mao, grupos) {
+    if (!Array.isArray(grupos)) return 'Monte seus jogos';
     const todos = grupos.flat();
     if (todos.length !== mao.length || new Set(todos).size !== todos.length || !todos.every(c => mao.includes(c))) return 'Seus jogos precisam usar todas as cartas da mão (menos a do descarte)';
     const ord = [];
     for (const gr of grupos) { const v = R.pifeGrupo(gr); if (!v) return 'Tem um jogo inválido: ' + gr.map(C.nome).join(' '); ord.push(v.ids); }
-    if (descarte) g.lixo.push(descarte);
-    g.maos[pid] = mao; g.batida = { pid, grupos: ord, descarte: descarte || null }; g.batedor = pid;
+    return ord;
+  }
+  // PIFE: bater com a carta que acabou de cair no lixo, mesmo fora da vez (até o jogador da vez comprar)
+  baterLixo(pid, grupos, descarte, sub) {
+    sub = sub || this.subDe(pid); const g = sub && sub.game;
+    if (!g || g.fase !== 'jogando' || g.jogo !== 'pife') return 'Não tem rodada em andamento';
+    if (!g.ordem.includes(pid) || g.desistiu.includes(pid)) return 'Você não está jogando esta rodada';
+    if (!g.janela || g.etapa !== 'comprar' || !g.lixo.length) return 'Essa carta do lixo não está mais disponível';
+    if (g.descPor === pid) return 'Você não pode bater com a carta que você mesmo descartou';
+    const c = g.lixo[g.lixo.length - 1]; const mao = [...g.maos[pid], c];
+    if (descarte) {
+      if (!mao.includes(descarte)) return 'Carta de descarte inválida';
+      if (descarte === c) return 'Você não pode descartar a carta que pegou do lixo';
+      this.tira(mao, descarte);
+    }
+    const val = this.validaBatida(mao, grupos); if (typeof val === 'string') return val;
+    g.lixo.pop(); if (descarte) g.lixo.push(descarte);
+    g.maos[pid] = mao; g.batida = { pid, grupos: val, descarte: descarte || null, doLixo: c, foraDaVez: this.daVez(g) !== pid };
+    g.batedor = pid; g.janela = false;
     this.fim(sub, pid, 'batida'); this.mudou(sub.id); return null;
   }
 
@@ -784,7 +988,8 @@ class Engine {
     g.vencedor = venc;
     for (const p of g.ordem) if (this.bot(p) && p !== venc) g.revelados[p] = 'mostrar';
     const nv = venc ? this.nome(sub, venc) : null;
-    if (motivo === 'batida' && g.jogo === 'pife') g.ultima = `🏆 ${nv} BATEU!`;
+    if (motivo === 'batida' && g.jogo === 'pife') g.ultima = `🏆 ${nv} BATEU${g.batida && g.batida.doLixo ? ' com o ' + C.nome(g.batida.doLixo) + ' do lixo' + (g.batida.foraDaVez ? ' (fora da vez)' : '') : ''}!`;
+    else if (motivo === 'batida' && g.jogo === 'uno') g.ultima = `🏆 ${nv} ficou sem cartas e venceu!`;
     else if (motivo === 'batida') g.ultima = `${this.nome(sub, g.batedor)} BATEU! 🏆 Vencedor: ${nv}`;
     else if (motivo === 'desistencia') g.ultima = `🏆 ${nv} venceu (os outros desistiram)`;
     else if (motivo === 'monte') g.ultima = `O monte acabou. 🏆 Vencedor: ${nv}`;
@@ -801,7 +1006,7 @@ class Engine {
     for (const p of g.ordem) {
       if (this.bot(p)) continue; const nome = sub.nomes[p] || this.nome(sub, p); const k = nome.toLowerCase();
       const r = this.st.rank[k] || (this.st.rank[k] = { nome, vit: 0, part: 0, pife: 0, canastra: 0, poker: 0 });
-      r.nome = nome; r.part++; if (p === venc) { r.vit++; r[g.jogo]++; }
+      r.nome = nome; r.part++; if (p === venc) { r.vit++; r[g.jogo] = (r[g.jogo] || 0) + 1; }
     }
     this.h.rankChanged && this.h.rankChanged();
     this.ev(sub, 'fim', venc, g.ultima);
@@ -845,11 +1050,13 @@ class Engine {
       case 'comprar': return this.comprar(pid, c.fonte);
       case 'descartar': return this.descartar(pid, c.carta);
       case 'baterPife': return this.baterPife(pid, c.grupos, c.descarte);
+      case 'baterLixo': return this.baterLixo(pid, c.grupos, c.descarte);
       case 'baixar': return this.baixar(pid, c.grupos);
       case 'adicionar': return this.adicionar(pid, c.idx, c.cartas);
       case 'desistir': return this.desistir(pid);
       case 'revelar': return this.revelar(pid, c.modo);
       case 'poker': return this.pokerAcao(pid, c.tipo, c.valor);
+      case 'uno': return this.unoAcao(pid, c);
       case 'chat': return this.chat(pid, p.sub, c.txt);
       case 'comprarFichas': return this.comprarFichas(pid, c.qtd);
       case 'mudarAposta': return this.mudarAposta(pid, p.sub, c.valor);
@@ -889,18 +1096,41 @@ class Engine {
   /* ---------- bots ---------- */
   agendarBot(subId) {
     const sub = this.st.subs[subId]; const g = sub && sub.game;
-    if (!g || g.fase !== 'jogando' || !this.bot(this.daVez(g))) return;
+    if (!g || g.fase !== 'jogando') return;
+    const janela = g.jogo === 'pife' && g.janela && g.etapa === 'comprar';
+    if (janela) { // bots de fora da vez conferem se batem com a carta do lixo
+      const kj = subId + ':j:' + g.id + ':' + g.turnos;
+      if (this.botJanelaAg[subId] !== kj && g.ordem.some(p => this.bot(p) && p !== this.daVez(g) && p !== g.descPor && !g.desistiu.includes(p))) {
+        this.botJanelaAg[subId] = kj; this.h.timer(() => { if (!this.parado) this.botJanela(subId, kj); }, Math.round(this.h.delay * 1.2));
+      }
+    }
+    if (!this.bot(this.daVez(g))) return;
     const chave = subId + ':' + g.id + ':' + g.turnos + ':' + g.etapa;
     if (this.botAgendado[subId] === chave) return;
     this.botAgendado[subId] = chave;
-    this.h.timer(() => { this.botAgendado[subId] = null; if (!this.parado) this.botPasso(subId, chave); }, this.h.delay);
+    // dá tempo para quem está fora da vez bater com a carta do lixo
+    const humanoPode = janela && g.ordem.some(p => !this.bot(p) && p !== g.descPor && !g.desistiu.includes(p));
+    const ms = humanoPode ? Math.max(this.h.delay, this.h.delayJanela == null ? 2600 : this.h.delayJanela) : this.h.delay;
+    this.h.timer(() => { this.botAgendado[subId] = null; if (!this.parado) this.botPasso(subId, chave); }, ms);
+  }
+  botJanela(subId, kj) {
+    const sub = this.st.subs[subId]; const g = sub && sub.game;
+    if (!g || g.fase !== 'jogando' || !g.janela || g.etapa !== 'comprar' || subId + ':j:' + g.id + ':' + g.turnos !== kj) return;
+    const c = g.lixo[g.lixo.length - 1]; if (!c) return;
+    const n = g.ordem.length; const ini = Math.max(0, g.ordem.indexOf(g.descPor));
+    for (let i = 1; i <= n; i++) {
+      const b = g.ordem[(ini + i) % n];
+      if (!this.bot(b) || b === g.descPor || b === this.daVez(g) || g.desistiu.includes(b)) continue;
+      const bt = R.pifeBatida([...g.maos[b], c], c);
+      if (bt && !this.baterLixo(b, bt.grupos, bt.descarte, sub)) return;
+    }
   }
   botPasso(subId, chave) {
     const sub = this.st.subs[subId]; const g = sub && sub.game;
     if (!g || g.fase !== 'jogando') return; const b = this.daVez(g); if (!this.bot(b)) return;
     if (subId + ':' + g.id + ':' + g.turnos + ':' + g.etapa !== chave) return;
-    try { if (g.jogo === 'pife') this.botPife(sub, g, b); else if (g.jogo === 'poker') this.botPoker(sub, g, b); else this.botCanastra(sub, g, b); }
-    catch (e) { console.error('bot', e); if (g.jogo === 'poker') { this.pokerAcao(b, 'fold', 0, sub); return; } if (g.etapa === 'comprar') this.comprar(b, 'monte', sub); else this.descartar(b, g.maos[b][0], sub); }
+    try { if (g.jogo === 'pife') this.botPife(sub, g, b); else if (g.jogo === 'poker') this.botPoker(sub, g, b); else if (g.jogo === 'uno') this.botUno(sub, g, b); else this.botCanastra(sub, g, b); }
+    catch (e) { console.error('bot', e); if (g.jogo === 'poker') { this.pokerAcao(b, 'fold', 0, sub); return; } if (g.jogo === 'uno') { if (g.etapa === 'comprou') this.unoPassar(b, sub); else this.unoComprar(b, sub); return; } if (g.etapa === 'comprar') this.comprar(b, 'monte', sub); else this.descartar(b, g.maos[b][0], sub); }
   }
   pifePares(ids) {
     let par = 0; const cs = ids.map(C.p);
@@ -1020,11 +1250,13 @@ class Engine {
     if (g) {
       m.g = {
         id: g.id, jogo: g.jogo, fase: g.fase, ordem: g.ordem, vez: this.daVez(g), etapa: g.etapa, monte: g.monte.length,
-        lixo: g.jogo === 'poker' ? [] : g.jogo === 'pife' ? g.lixo.slice(-1) : g.lixo.slice(-12), lixoN: g.lixo ? g.lixo.length : 0,
+        lixo: g.jogo === 'poker' ? [] : g.jogo === 'pife' ? g.lixo.slice(-1) : g.jogo === 'uno' ? g.lixo.slice(-4) : g.lixo.slice(-12), lixoN: g.lixo ? g.lixo.length : 0,
+        janela: !!g.janela, descPor: g.descPor || null,
         qtd: Object.fromEntries(g.ordem.map(p => [p, g.maos[p].length])), desistiu: g.desistiu,
         aposta: g.aposta || 0, pote: g.pote || 0,
         vencedor: g.vencedor, batedor: g.batedor, motivo: g.motivo, ultima: g.ultima, revelados: g.revelados,
       };
+      if (g.jogo === 'uno') { m.g.cor = g.cor; m.g.dir = g.dir; m.g.semUno = g.semUno; m.g.disse = g.disse; m.g.comprouVez = g.etapa === 'comprou'; }
       if (g.jogo === 'canastra') { m.g.jogos = g.jogos; m.g.mortos = g.mortos.length; m.g.pegouMorto = g.pegouMorto; m.g.placar = g.placar || null; }
       if (g.fase === 'fim') {
         m.g.batida = g.batida;
@@ -1040,7 +1272,7 @@ class Engine {
     const p = this.P(pid); if (!p) return null;
     const sub = p.sub && this.st.subs[p.sub]; const g = sub && sub.game;
     const movs = this.st.banco.movs.filter(m => m.pid === pid).slice(-25).reverse();
-    return { saldo: this.saldo(pid), movs, modoBanco: this.st.banco.modo, sub: p.sub || null, nome: p.name, mao: g && g.maos[pid] ? g.maos[pid] : [], rodada: g ? g.id : 0, pegouLixo: g && this.daVez(g) === pid ? g.pegouLixo : null };
+    return { saldo: this.saldo(pid), movs, modoBanco: this.st.banco.modo, sub: p.sub || null, nome: p.name, mao: g && g.maos[pid] ? g.maos[pid] : [], rodada: g ? g.id : 0, pegouLixo: g && this.daVez(g) === pid ? g.pegouLixo : null, comprou: g && g.jogo === 'uno' && this.daVez(g) === pid ? g.comprou : null };
   }
 }
 if (typeof module !== 'undefined' && typeof window === 'undefined') module.exports = { Engine, JOGOS, HOST };
@@ -1151,9 +1383,9 @@ Object.assign(Engine.prototype, {
     }
     if (this.daVez(g) !== pid) return 'Não é a sua vez';
     const nm = this.nome(sub, pid); const pagar = g.maxBet - g.bet[pid];
-    if (tipo === 'fold') { g.desistiu.push(pid); g.ultima = `${nm} correu`; this.ev(sub, 'descarte', pid); }
-    else if (tipo === 'check') { if (pagar > 0) return `Você precisa pagar ${pagar} ou correr`; g.ultima = `${nm} passou`; }
-    else if (tipo === 'call') { if (pagar <= 0) return 'Não tem nada para pagar: passe'; const x = this.pkPor(g, pid, pagar); g.ultima = `${nm} pagou ${x}${g.stack[pid] === 0 ? ' (all-in)' : ''}`; this.ev(sub, 'compra', pid); }
+    if (tipo === 'fold') { g.desistiu.push(pid); g.ultima = `${nm} correu`; this.ev(sub, 'correu', pid); }
+    else if (tipo === 'check') { if (pagar > 0) return `Você precisa pagar ${pagar} ou correr`; g.ultima = `${nm} passou`; this.ev(sub, 'passou', pid); }
+    else if (tipo === 'call') { if (pagar <= 0) return 'Não tem nada para pagar: passe'; const x = this.pkPor(g, pid, pagar); g.ultima = `${nm} pagou ${x}${g.stack[pid] === 0 ? ' (all-in)' : ''}`; this.ev(sub, 'fichas', pid); }
     else if (tipo === 'raise' || tipo === 'allin') {
       let alvo = tipo === 'allin' ? g.bet[pid] + g.stack[pid] : parseInt(valor);
       if (!(alvo > g.maxBet)) return `Para aumentar, aposte mais que ${g.maxBet}`;
@@ -1163,7 +1395,7 @@ Object.assign(Engine.prototype, {
       this.pkPor(g, pid, alvo - g.bet[pid]);
       if (alvo - g.maxBet >= g.minRaise) { g.minRaise = alvo - g.maxBet; g.agiu = []; }
       g.maxBet = alvo;
-      g.ultima = allin ? `${nm} foi ALL-IN com ${alvo}` : `${nm} aumentou para ${alvo}`; this.ev(sub, 'baixar', pid);
+      g.ultima = allin ? `${nm} foi ALL-IN com ${alvo}` : `${nm} aumentou para ${alvo}`; this.ev(sub, 'fichas', pid);
     } else return 'Ação inválida';
     if (!g.agiu.includes(pid)) g.agiu.push(pid);
     g.turnos++;
@@ -1182,7 +1414,7 @@ Object.assign(Engine.prototype, {
       else if (g.rua === 'flop') { g.board.push(g.monte.pop()); g.rua = 'turn'; }
       else if (g.rua === 'turn') { g.board.push(g.monte.pop()); g.rua = 'river'; }
       else return this.pkFim(sub);
-      this.ev(sub, 'compra');
+      this.ev(sub, 'mesa');
       g.vez = 1 % g.ordem.length; this.pkPularSemAcao(sub);
       const podem = this.ativos(g).filter(p => g.stack[p] > 0);
       if (podem.length >= 2) { g.ultima = `${({ flop: 'Flop', turn: 'Turn', river: 'River' })[g.rua]} na mesa. Vez de ${this.nome(sub, this.daVez(g))}.`; return; }
@@ -1266,9 +1498,159 @@ Object.assign(Engine.prototype, {
 });
 if (typeof module !== 'undefined' && typeof window === 'undefined') module.exports = { PK };
 
+/* ===== UNO ===== */
+if (typeof module !== 'undefined' && typeof window === 'undefined') { Object.assign(globalThis, require('./common.js')); var { Engine: _EngU } = require('./engine.js'); globalThis.Engine = _EngU; }
+
+// id = cor (R vermelho, G verde, B azul, Y amarelo, K preta/coringa) + valor (0-9, S pular, V inverter, D +2, W coringa, F +4) + "." + número único
+const UNO = {
+  CORES: ['R', 'G', 'B', 'Y'],
+  NCOR: { R: 'Vermelho', G: 'Verde', B: 'Azul', Y: 'Amarelo', K: '' },
+  baralho() {
+    const a = []; let n = 0;
+    for (const c of UNO.CORES) {
+      a.push(c + '0.' + (n++));
+      for (let k = 0; k < 2; k++) { for (let v = 1; v <= 9; v++) a.push(c + v + '.' + (n++)); for (const v of ['S', 'V', 'D']) a.push(c + v + '.' + (n++)); }
+    }
+    for (let k = 0; k < 4; k++) { a.push('KW.' + (n++)); a.push('KF.' + (n++)); }
+    return a;
+  },
+  eh(id) { return typeof id === 'string' && /^[RGBYK][0-9SVDWF]\.\d+$/.test(id); },
+  p(id) { const m = /^([RGBYK])([0-9SVDWF])\.(\d+)$/.exec(id); return m ? { id, cor: m[1], v: m[2] } : null; },
+  rot(v) { return ({ S: '⊘', V: '⇄', D: '+2', W: '★', F: '+4' })[v] || v; },
+  nome(id) {
+    const c = UNO.p(id); if (!c) return '?';
+    const n = ({ S: 'Pular', V: 'Inverter', D: '+2', W: 'Coringa', F: '+4' })[c.v] || c.v;
+    return c.cor === 'K' ? n : n + ' ' + UNO.NCOR[c.cor];
+  },
+  pode(id, topo, cor) { const c = UNO.p(id), t = UNO.p(topo); if (!c) return false; if (c.cor === 'K') return true; return c.cor === cor || (t && c.v === t.v); },
+  ord(a) { const o = { R: 0, Y: 1, G: 2, B: 3, K: 4 }; const vv = v => '0123456789SVDWF'.indexOf(v); return a.slice().sort((x, y) => { const X = UNO.p(x), Y = UNO.p(y); return o[X.cor] - o[Y.cor] || vv(X.v) - vv(Y.v) || x.localeCompare(y); }); },
+};
+
+Object.assign(Engine.prototype, {
+  unoIniciar(sub, ordem, aposta) {
+    const baralho = C.embaralhar(UNO.baralho());
+    const maos = {}; for (const p of ordem) maos[p] = baralho.splice(0, 7);
+    // a primeira carta da mesa é sempre um número
+    let i = baralho.findIndex(c => /^[RGBY][0-9]\./.test(c)); const topo = baralho.splice(i, 1)[0];
+    const g = { jogo: 'uno', id: sub.rodada, fase: 'jogando', ordem, vez: 0, etapa: 'jogar', maos, desistiu: [], vencedor: null, batedor: null, batida: null, revelados: {}, turnos: 0, ultima: '', motivo: '',
+      lixo: [topo], monte: baralho, cor: UNO.p(topo).cor, dir: 1, comprou: null, semUno: null, disse: {} };
+    sub.game = g; g.aposta = aposta; g.pote = aposta * ordem.length;
+    if (aposta > 0) for (const p of ordem) if (!this.bot(p)) this.mov(p, 'aposta', -aposta, `${sub.nome} · rodada ${sub.rodada}`);
+    for (const p of ordem) if (!this.bot(p) && this.P(p)) sub.nomes[p] = this.P(p).name;
+    g.ultima = `Rodada ${sub.rodada} começou com ${UNO.nome(topo)}. Vez de ${this.nome(sub, ordem[0])}.`;
+    this.sistema(sub, `🃏 Rodada ${sub.rodada} de Uno começou${aposta ? ` · aposta ${aposta} · pote ${g.pote} fichas` : ''}`);
+    this.log(`▶️ Rodada ${sub.rodada} de Uno: ${ordem.map(p => this.nome(sub, p)).join(', ')}${aposta ? ` · pote ${g.pote}` : ''}`, sub.id);
+    this.ev(sub, 'embaralhar'); this.mudou(sub.id); this.mudou(null); return null;
+  },
+  unoPuxa(sub, pid, n) {
+    const g = sub.game; const got = [];
+    for (let k = 0; k < n; k++) {
+      if (!g.monte.length) { const topo = g.lixo.pop(); g.monte = C.embaralhar(g.lixo); g.lixo = [topo]; if (g.monte.length) this.sistema(sub, '♻️ O monte acabou: as cartas da mesa foram embaralhadas'); }
+      if (!g.monte.length) break;
+      const c = g.monte.pop(); g.maos[pid].push(c); got.push(c);
+    }
+    if (g.maos[pid].length > 1) g.disse[pid] = false;
+    return got;
+  },
+  unoFechaJanela(g, pid) { if (g.semUno && g.semUno !== pid) g.semUno = null; },
+  unoJogar(pid, carta, cor, sub) {
+    sub = sub || this.subDe(pid); const e = this.checaVez(pid, sub); if (e) return e;
+    const g = sub.game; if (g.jogo !== 'uno') return 'Jogo errado';
+    const mao = g.maos[pid]; const nm = this.nome(sub, pid);
+    if (!mao.includes(carta)) return 'Essa carta não está na sua mão';
+    if (g.etapa === 'comprou' && carta !== g.comprou) return 'Depois de comprar, só dá para jogar a carta que você comprou (ou passar a vez)';
+    const topo = g.lixo[g.lixo.length - 1];
+    if (!UNO.pode(carta, topo, g.cor)) return `Essa carta não combina: jogue ${UNO.NCOR[g.cor].toLowerCase()} ou ${UNO.rot(UNO.p(topo).v)}, ou um coringa`;
+    const c = UNO.p(carta);
+    if (c.cor === 'K' && !UNO.CORES.includes(cor)) return 'Escolha a cor';
+    this.unoFechaJanela(g, pid);
+    this.tira(mao, carta); g.lixo.push(carta); g.cor = c.cor === 'K' ? cor : c.cor; g.comprou = null;
+    g.ultima = `${nm} jogou ${UNO.nome(carta)}${c.cor === 'K' ? ' e escolheu ' + UNO.NCOR[cor].toUpperCase() : ''}`;
+    if (mao.length === 1 && !g.disse[pid]) g.semUno = pid;
+    if (!mao.length) { g.batedor = pid; this.fim(sub, pid, 'batida'); this.mudou(sub.id); return null; }
+    const ativos = this.ativos(g).length;
+    if (c.v === 'S') { this.proxVez(sub); g.ultima += ` · ${this.nome(sub, this.daVez(g))} perdeu a vez`; this.proxVez(sub); }
+    else if (c.v === 'V') { g.dir = -g.dir; if (ativos === 2) { this.proxVez(sub); this.proxVez(sub); g.ultima += ' · joga de novo'; } else { this.proxVez(sub); g.ultima += ' · o sentido inverteu'; } }
+    else if (c.v === 'D' || c.v === 'F') {
+      this.proxVez(sub); const vit = this.daVez(g); const n = c.v === 'D' ? 2 : 4;
+      this.unoPuxa(sub, vit, n); g.ultima += ` · ${this.nome(sub, vit)} comprou ${n} e perdeu a vez`; this.proxVez(sub);
+    }
+    else this.proxVez(sub);
+    this.ev(sub, 'descarte', pid, carta); this.mudou(sub.id); return null;
+  },
+  unoComprar(pid, sub) {
+    sub = sub || this.subDe(pid); const e = this.checaVez(pid, sub); if (e) return e;
+    const g = sub.game; if (g.jogo !== 'uno') return 'Jogo errado';
+    if (g.etapa === 'comprou') return 'Você já comprou: jogue a carta comprada ou passe a vez';
+    this.unoFechaJanela(g, pid);
+    const got = this.unoPuxa(sub, pid, 1); const nm = this.nome(sub, pid);
+    if (!got.length) { g.ultima = `${nm} passou (não tem mais cartas para comprar)`; this.proxVez(sub); this.ev(sub, 'compra', pid); this.mudou(sub.id); return null; }
+    const c = got[0];
+    if (UNO.pode(c, g.lixo[g.lixo.length - 1], g.cor)) { g.etapa = 'comprou'; g.comprou = c; g.ultima = `${nm} comprou uma carta`; }
+    else { g.ultima = `${nm} comprou uma carta e passou`; this.proxVez(sub); }
+    this.ev(sub, 'compra', pid, 'monte'); this.mudou(sub.id); return null;
+  },
+  unoPassar(pid, sub) {
+    sub = sub || this.subDe(pid); const e = this.checaVez(pid, sub); if (e) return e;
+    const g = sub.game; if (g.etapa !== 'comprou') return 'Para passar, primeiro compre uma carta';
+    g.ultima = `${this.nome(sub, pid)} passou a vez`; this.proxVez(sub); this.ev(sub, 'passou', pid); this.mudou(sub.id); return null;
+  },
+  unoDizer(pid, sub) {
+    sub = sub || this.subDe(pid); const g = sub && sub.game;
+    if (!g || g.jogo !== 'uno' || g.fase !== 'jogando' || !g.ordem.includes(pid) || g.desistiu.includes(pid)) return 'Não tem rodada em andamento';
+    if (g.maos[pid].length > 2) return 'Só dá para gritar UNO com 2 cartas ou menos';
+    if (g.disse[pid]) return null;
+    g.disse[pid] = true; if (g.semUno === pid) g.semUno = null;
+    this.sistema(sub, `📢 ${this.nome(sub, pid)} gritou UNO!`); g.ultima = `📢 ${this.nome(sub, pid)} gritou UNO!`;
+    this.ev(sub, 'uno', pid); this.mudou(sub.id); return null;
+  },
+  unoDenunciar(pid, sub) {
+    sub = sub || this.subDe(pid); const g = sub && sub.game;
+    if (!g || g.jogo !== 'uno' || g.fase !== 'jogando') return 'Não tem rodada em andamento';
+    if (!g.semUno || g.semUno === pid) return 'Não tem ninguém para denunciar agora';
+    if (!g.ordem.includes(pid) || g.desistiu.includes(pid)) return 'Você não está jogando esta rodada';
+    const v = g.semUno; g.semUno = null; this.unoPuxa(sub, v, 2);
+    g.ultima = `🚨 ${this.nome(sub, pid)} pegou ${this.nome(sub, v)} sem gritar UNO: +2 cartas!`; this.sistema(sub, g.ultima);
+    this.ev(sub, 'denuncia', v); this.mudou(sub.id); return null;
+  },
+  unoAcao(pid, c) {
+    switch (c.tipo) {
+      case 'jogar': return this.unoJogar(pid, c.carta, c.cor);
+      case 'comprar': return this.unoComprar(pid);
+      case 'passar': return this.unoPassar(pid);
+      case 'dizer': return this.unoDizer(pid);
+      case 'denunciar': return this.unoDenunciar(pid);
+      default: return 'Ação inválida';
+    }
+  },
+  botUno(sub, g, b) {
+    const mao = g.maos[b];
+    if (g.semUno && g.semUno !== b && Math.random() < .85) { this.unoDenunciar(b, sub); if (g.fase !== 'jogando' || this.daVez(g) !== b) return; }
+    const corBoa = () => { const n = { R: 0, G: 0, B: 0, Y: 0 }; for (const x of mao) { const p = UNO.p(x); if (p.cor !== 'K') n[p.cor]++; } const m = Math.max(...Object.values(n)); const op = UNO.CORES.filter(k => n[k] === m); return op[U.rnd(op.length)]; };
+    const topo = g.lixo[g.lixo.length - 1];
+    if (mao.length <= 2 && !g.disse[b] && Math.random() < .92) this.unoDizer(b, sub);
+    if (g.etapa === 'comprou') {
+      const c = g.comprou;
+      if (c && UNO.pode(c, topo, g.cor)) { if (!this.unoJogar(b, c, corBoa(), sub)) return; }
+      this.unoPassar(b, sub); return;
+    }
+    const jog = mao.filter(x => UNO.pode(x, topo, g.cor));
+    if (!jog.length) { this.unoComprar(b, sub); return; }
+    const prox = (() => { const n = g.ordem.length; for (let i = 1; i <= n; i++) { const j = ((g.vez + g.dir * i) % n + n) % n; if (!g.desistiu.includes(g.ordem[j])) return g.ordem[j]; } return null; })();
+    const perigo = prox && g.maos[prox].length <= 2;
+    const nota = x => { const p = UNO.p(x); let n = 0; if (p.cor === 'K') n -= perigo ? -5 : 20; else if (p.cor === g.cor) n += 10; if ('SVD'.includes(p.v)) n += perigo ? 12 : 3; if (p.v === 'F') n += perigo ? 8 : -10; return n + Math.random(); };
+    jog.sort((x, y) => nota(y) - nota(x));
+    if (mao.length === 2 && !g.disse[b]) this.unoDizer(b, sub);
+    this.unoJogar(b, jog[0], corBoa(), sub);
+  },
+});
+
+if (typeof module !== 'undefined' && typeof window === 'undefined') module.exports = { UNO };
+
 /* ===== Desenho da mesa (usado pelo jogador e pelo apresentador) ===== */
 const MV = {
-  JN: { pife: 'Pife', canastra: 'Canastra', poker: 'Pôquer' },
+  JN: { pife: 'Pife', canastra: 'Canastra', poker: 'Pôquer', uno: 'Uno' },
+  COR: { R: 'Vermelho', G: 'Verde', B: 'Azul', Y: 'Amarelo' },
   RUA: { preflop: 'Pré-flop', flop: 'Flop', turn: 'Turn', river: 'River' },
   p(m, id) { return m.pessoas.find(x => x.id === id) || { id, nome: '?', online: false }; },
   nome(p) { return (p.coroa ? '<span class="coroa">👑</span>' : '') + U.esc(p.nome); },
@@ -1292,6 +1674,7 @@ const MV = {
       if (fora) info = 'próxima rodada';
       if (!p.sentado && g && g.ordem.includes(id)) info += ' · saiu';
       if (g && g.jogo === 'canastra' && g.pegouMorto && g.pegouMorto[id]) info += ' · 💀';
+      if (g && g.jogo === 'uno' && g.disse && g.disse[id] && g.qtd[id] <= 1) info += ' · <b>UNO!</b>';
       const extra = o.acoes ? o.acoes(p) : '';
       return `<div class="${cls.join(' ')}"><span class="dot ${p.online ? 'on' : ''}"></span><div><div class="jn">${venc ? '🏆 ' : ''}${MV.nome(p)}${m.dono === id ? ' <small title="dono da mesa">⭐</small>' : ''}${id === me ? ' <small>(você)</small>' : ''}</div><div class="ji">${info}</div></div>${extra}</div>`;
     }).join('') + '</div>';
@@ -1305,6 +1688,8 @@ const MV = {
     }
     const top = g.lixo[g.lixo.length - 1];
     const clic = o.clicavel ? 'clicavel' : '';
+    if (g.jogo === 'uno') return `<div class="centro"><div class="pilha ${clic}" data-act="monte">${V.verso({ uno: true })}<span>Monte · ${g.monte}</span></div>
+      <div class="pilha"><div class="unopilha">${g.lixo.map((c, i) => V.carta(c, { attr: `style="--r:${(i * 37) % 24 - 12}deg"` })).join('')}</div><span>Cor: <b class="corz z${g.cor}">${MV.COR[g.cor] || ''}</b> · ${g.dir === 1 ? '⟳' : '⟲'}</span></div></div><div class="ultima">${U.esc(g.ultima || '')}</div>`;
     let lixo;
     if (g.jogo === 'canastra' && g.lixo.length) lixo = `<div class="lixofan">${g.lixo.slice(-6).map(c => V.carta(c, { mini: true, curinga: true })).join('')}</div>`;
     else lixo = top ? V.carta(top, { curinga: g.jogo === 'canastra' }) : '<div class="carta vazio"></div>';
@@ -1477,7 +1862,7 @@ class Sala {
     const silencio = Date.now() - this.lobbyRx;
     if (this.admin) { if (silencio > 6000) this.candidatar(); return; }
     if (!this.nome) return;
-    if (this.lobby && this.lobby.soApres) return; // modo valores reais: só o apresentador segura a sala
+    if (this.lobby && this.lobby.soApres) return; // modo "só com o apresentador": só ele segura a sala
     const i = this.cand.indexOf(this.eu.pid);
     if (!this.lobbyRx) { // ninguém segurando a sala: quem chegar assume rápido
       if (this.jitter == null) this.jitter = i >= 0 ? i * 2500 : 2500 + Math.random() * 4000;
@@ -1718,7 +2103,7 @@ function render() {
 function abaMesas(A) {
   const subs = Object.values(A.mesas);
   return `<div class="card"><div class="linha"><b style="flex:1">Criar mesa</b>
-   <select onchange="selCj=this.value"><option value="pife" ${selCj === 'pife' ? 'selected' : ''}>Pife</option><option value="canastra" ${selCj === 'canastra' ? 'selected' : ''}>Canastra</option><option value="poker" ${selCj === 'poker' ? 'selected' : ''}>Pôquer</option></select>
+   <select onchange="selCj=this.value"><option value="pife" ${selCj === 'pife' ? 'selected' : ''}>Pife</option><option value="canastra" ${selCj === 'canastra' ? 'selected' : ''}>Canastra</option><option value="poker" ${selCj === 'poker' ? 'selected' : ''}>Pôquer</option><option value="uno" ${selCj === 'uno' ? 'selected' : ''}>Uno</option></select>
    <select onchange="selCm=this.value">${[2, 3, 4, 5, 6, 7, 8, 9].map(n => `<option ${String(n) === String(selCm) ? 'selected' : ''}>${n}</option>`).join('')}</select>
    <label class="muted">💰<input type="number" min="0" value="${U.esc(selAp)}" oninput="selAp=this.value" style="width:70px"></label>
    <button class="btn peq" data-act="criar">+ Criar</button></div><p class="muted">Os jogadores também criam mesas pelo link, escolhendo quantos jogam e a aposta.</p></div>
@@ -1740,7 +2125,7 @@ function abaBanco(A) {
   const b = A.banco; const nomes = { compra: '🏦 Compra', aposta: '🎲 Aposta', premio: '🏆 Prêmio', reembolso: '↩️ Devolução', ajuste: '🎙️ Ajuste' };
   return `<div class="card banco"><b>🏦 Banqueiro</b>
    <div class="linha" style="margin:10px 0"><div class="saldo" style="flex:1"><small>Fichas vendidas/dadas</small><div>${fmt(b.emitidas)}</div></div><div class="saldo" style="flex:1"><small>Nas carteiras agora</small><div>${fmt(b.circulacao)}</div></div></div>
-   <div class="aviso">🧪 Modo teste: os jogadores pegam fichas grátis no banqueiro. A cobrança em dinheiro vem numa próxima versão.</div>
+   <div class="aviso">🪙 Os jogadores pegam fichas grátis no banqueiro.</div>
    <p class="muted">Para dar ou tirar fichas de alguém, use "± Fichas" na aba de jogadores.</p>
    <div class="sec2">Movimentações</div>
    ${b.movs.length ? `<div class="extrato">${b.movs.slice().reverse().map(m => `<div class="mv"><span>${nomes[m.tipo] || m.tipo} · <b>${U.esc(m.nome)}</b><br><small>${dataHora(m.ts)} · ${U.esc(m.obs)} · saldo ${fmt(m.saldo)}</small></span><b class="${m.valor >= 0 ? 'pos' : 'neg'}">${m.valor >= 0 ? '+' : ''}${fmt(m.valor)}</b></div>`).join('')}</div>` : '<p class="muted">Nenhuma movimentação ainda.</p>'}</div>`;
@@ -1752,7 +2137,7 @@ function abaHist(A) {
 }
 function abaRanking(A) {
   const lista = A.rank;
-  return `<div class="card">${lista.length ? `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Vitórias</th><th>Partidas</th><th>Pife</th><th>Canastra</th><th>Pôquer</th><th>Fichas</th></tr>${lista.map((r, i) => `<tr class="${i === 0 && r.vit > 0 ? 'top1' : ''}"><td class="pos">${i + 1}º</td><td>${i === 0 && r.vit > 0 ? '<span class="coroa">👑</span> ' : ''}${U.esc(r.nome)}</td><td><b>${r.vit}</b></td><td>${r.part}</td><td>${r.pife}</td><td>${r.canastra}</td><td>${r.poker || 0}</td><td>${r.fichas == null ? '-' : fmt(r.fichas)}</td></tr>`).join('')}</table>` : '<p class="muted">Ninguém jogou ainda.</p>'}
+  return `<div class="card">${lista.length ? `<table class="rank"><tr><th>#</th><th>Jogador</th><th>Vitórias</th><th>Partidas</th><th>Pife</th><th>Canastra</th><th>Pôquer</th><th>Uno</th><th>Fichas</th></tr>${lista.map((r, i) => `<tr class="${i === 0 && r.vit > 0 ? 'top1' : ''}"><td class="pos">${i + 1}º</td><td>${i === 0 && r.vit > 0 ? '<span class="coroa">👑</span> ' : ''}${U.esc(r.nome)}</td><td><b>${r.vit}</b></td><td>${r.part}</td><td>${r.pife}</td><td>${r.canastra}</td><td>${r.poker || 0}</td><td>${r.uno || 0}</td><td>${r.fichas == null ? '-' : fmt(r.fichas)}</td></tr>`).join('')}</table>` : '<p class="muted">Ninguém jogou ainda.</p>'}
   <div class="linha" style="margin-top:10px"><button class="btn peq red" data-act="zerarRank">Zerar ranking</button></div></div>`;
 }
 function abaConfig() {
@@ -1760,7 +2145,7 @@ function abaConfig() {
   <div class="card"><h3>Funcionamento sem você</h3><p class="muted">Quando você sai, o aparelho de um jogador assume a sala sozinho e o jogo continua. Ao abrir esta tela de novo, a sala volta para você com tudo que aconteceu no Histórico.</p><p>Agora: <b>${S.servidor ? 'você está segurando a sala' : 'um jogador está segurando a sala'}</b></p></div>
   <div class="card"><h3>Modo da sala</h3>
    <label class="linha"><input type="checkbox" data-act="soApres" ${S.adm && S.adm.config && S.adm.config.soApresentador ? 'checked' : ''} style="width:22px;height:22px"> <b>Só funcionar com o apresentador online</b></label>
-   <p class="muted">Ligue quando a sala for com valores reais: sem você online ninguém joga, e uma rodada em andamento fica parada até você voltar. Desligado (modo teste), os jogadores jogam mesmo sem você.</p></div>
+   <p class="muted">Ligado: sem você online ninguém joga, e uma rodada em andamento fica parada até você voltar. Desligado: os jogadores jogam mesmo sem você.</p></div>
   <div class="card"><h3>Sons</h3><button class="btn peq sec" data-act="som">${Snd.on ? '🔊 Ligados' : '🔇 Desligados'}</button></div>
   <div class="card"><h3>Encerrar sala</h3><p class="muted">Todos são desconectados; ranking, fichas e histórico desta sala são apagados.</p><button class="btn red" data-act="encerrar">Encerrar sala</button></div>`;
 }
