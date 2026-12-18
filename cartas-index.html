@@ -156,7 +156,7 @@ h1,h2,h3{margin:.3em 0}
 </style><script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script></head><body><div id="app"></div>
 <script>
 /* ===== Núcleo compartilhado: cartas, regras, sons, rede, criptografia ===== */
-const VERSAO = '3.0';
+const VERSAO = '3.2';
 const IS_NODE = typeof window === 'undefined';
 
 /* ---------- utilidades ---------- */
@@ -456,7 +456,7 @@ class Engine {
     this.botAgendado = {};
   }
   static novo(nome) { return { v: 2, nome: nome || 'Sala de Cartas', players: {}, ban: { pids: [], names: [] }, subs: {}, rank: {}, seq: 1, ev: 1, carteira: {}, banco: { movs: [], emitidas: 0, modo: 'teste' }, hist: [] }; }
-  migrar() { const s = this.st; s.carteira = s.carteira || {}; s.banco = s.banco || { movs: [], emitidas: 0, modo: 'teste' }; s.hist = s.hist || []; s.config = s.config || { soApresentador: false }; for (const id in s.subs) if (s.subs[id].aposta == null) s.subs[id].aposta = 0; }
+  migrar() { const s = this.st; s.carteira = s.carteira || {}; s.banco = s.banco || { movs: [], emitidas: 0, modo: 'teste' }; s.hist = s.hist || []; s.config = s.config || { soApresentador: false }; delete s.config.pix; for (const id in s.subs) if (s.subs[id].aposta == null) s.subs[id].aposta = 0; }
 
   /* ---------- histórico ---------- */
   log(txt, subId) { const sub = subId && this.st.subs[subId]; this.st.hist.push({ ts: Date.now(), txt, mesa: sub ? sub.nome : '' }); if (this.st.hist.length > 400) this.st.hist.splice(0, this.st.hist.length - 400); }
@@ -870,7 +870,9 @@ class Engine {
       case 'mudarAposta': return this.mudarAposta(HOST, c.id, c.valor);
       case 'ajustarFichas': return this.ajustarFichas(c.pid, c.valor);
       case 'zerarRank': this.st.rank = {}; this.log('🏆 Ranking zerado pelo apresentador'); this.h.rankChanged && this.h.rankChanged(); this.mudou(null); return null;
-      case 'config': this.st.config.soApresentador = !!c.soApresentador; this.log(this.st.config.soApresentador ? '🔒 Sala só funciona com o apresentador online (modo valores reais)' : '🔓 Sala pode funcionar sem o apresentador (modo teste)'); this.mudou(null); return null;
+      case 'config':
+        if ('soApresentador' in c) { this.st.config.soApresentador = !!c.soApresentador; this.log(this.st.config.soApresentador ? '🔒 Sala só funciona com o apresentador online' : '🔓 Sala pode funcionar sem o apresentador'); }
+        this.mudou(null); return null;
       case 'limparHist': this.st.hist = []; this.mudou(null); return null;
       default: return 'Comando desconhecido';
     }
